@@ -1,0 +1,36 @@
+name: receipts-and-proofs
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build proofs and audit axioms
+        working-directory: proofs
+        run: |
+          lake build 2>&1 | tee build.log
+          lake env lean GovrnixProofs.lean 2>&1 | tee axioms.log
+          if grep -q "sorry" GovrnixProofs.lean axioms.log; then echo "sorry found"; exit 1; fi
+          if grep -E "depends on axioms" axioms.log | grep -vE "^'[^']+' depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$"; then
+            echo "non-standard axiom found"; exit 1
+          fi
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "cryptography>=42" pytest
+      - run: python -m pytest tests/test_receipts.py -q
+      - run: python -m receipts.bench --n 1000 --prefill 10000

@@ -1,0 +1,8 @@
+{'n': 4, 'f': 1, 'quorum': 3, 'rounds': 20000, 'agreement_violations': 0, 'equivocators_missed': 0, 'honest_falsely_flagged': 0}
+{'n': 3, 'f': 1, 'quorum': 2, 'rounds': 20000, 'agreement_violations': 6647, 'equivocators_missed': 0, 'honest_falsely_flagged': 0}
+{'n': 7, 'f': 2, 'quorum': 5, 'rounds': 20000, 'agreement_violations': 0, 'equivocators_missed': 0, 'honest_falsely_flagged': 0}
+{'n': 6, 'f': 2, 'quorum': 4, 'rounds': 20000, 'agreement_violations': 3997, 'equivocators_missed': 0, 'honest_falsely_flagged': 0}
+{'n': 10, 'f': 3, 'quorum': 7, 'rounds': 20000, 'agreement_violations': 0, 'equivocators_missed': 0, 'honest_falsely_flagged': 0}
+{'n': 9, 'f': 3, 'quorum': 6, 'rounds': 20000, 'agreement_violations': 2915, 'equivocators_missed': 0, 'honest_falsely_flagged': 0}
+{'n': 16, 'f': 5, 'quorum': 11, 'rounds': 20000, 'agreement_violations': 0, 'equivocators_missed': 0, 'honest_falsely_flagged': 0}
+{'n': 15, 'f': 5, 'quorum': 10, 'rounds': 20000, 'agreement_violations': 1822, 'equivocators_missed': 0, 'honest_falsely_flagged': 0}

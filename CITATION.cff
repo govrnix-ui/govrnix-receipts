@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the paper."
+title: "Govrnix proof-backed receipts"
+authors:
+  - family-names: Turabi
+    given-names: Adnan
+    affiliation: "Govrnix Inc."
+preferred-citation:
+  type: article
+  title: "Accountable Autonomy Through Proof-Backed Receipts and Conditional Guarantees"
+  authors:
+    - family-names: Turabi
+      given-names: Adnan
+  year: 2026

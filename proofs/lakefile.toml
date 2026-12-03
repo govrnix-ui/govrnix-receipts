@@ -1,0 +1,5 @@
+name = "govrnix_proofs"
+defaultTargets = ["GovrnixProofs"]
+
+[[lean_lib]]
+name = "GovrnixProofs"
